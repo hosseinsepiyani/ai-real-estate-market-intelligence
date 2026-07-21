@@ -74,7 +74,7 @@ This workflow can be used for:
 
 Reliability is an important part of any production workflow.
 
-This project includes a  error-handling workflow that automatically captures unexpected failures and sends instant notifications through Telegram, allowing issues to be identified and reviewed as quickly as possible.
+This project includes an  error-handling workflow that automatically captures unexpected failures and sends instant notifications through Telegram, allowing issues to be identified and reviewed as quickly as possible.
 
 The goal is to ensure the automation remains reliable, transparent, and easy to monitor.
 
