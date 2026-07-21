@@ -95,31 +95,31 @@ The goal is to ensure the automation remains reliable, transparent, and easy to 
 
 # 📸 Workflow Preview
 
-![Workflow](market-intelligence-workflow.png)
+![Workflow](Screenshots/market-intelligence-workflow.png)
 
 ---
 
 ## AI Daily Market Report
 
-![Daily Market Report 1](daily-market-report-overview1.png)
+![Daily Market Report 1](Screenshots/daily-market-report-overview1.png)
 
-![Daily Market Report 2](daily-market-report-overview2.png)
+![Daily Market Report 2](Screenshots/daily-market-report-overview2.png)
 
-![Daily Market Report 3](daily-market-report-overview3.png)
+![Daily Market Report 3](Screenshots/daily-market-report-overview3.png)
 
-![Daily Market Report 4](daily-market-report-overview4.png)
+![Daily Market Report 4](Screenshots/daily-market-report-overview4.png)
 
 ---
 
 ## Error Handling Workflow
 
-![Error Handling Workflow](workflow-error-handling.png)
+![Error Handling Workflow](Screenshots/workflow-error-handling.png)
 
 ---
 
 ## Telegram Error Notification
 
-![Telegram Error Notification](error-notification-telegram.png)
+![Telegram Error Notification](Screenshots/error-notification-telegram.png)
 
 ---
 # 🔄 Workflow Architecture
