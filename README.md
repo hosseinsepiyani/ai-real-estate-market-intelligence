@@ -97,7 +97,7 @@ The goal is to ensure the automation remains reliable, transparent, and easy to 
 
 ### Main Workflow
 
-![Workflow Overview](screenshots/workflow.png)
+![Workflow Overview](screenshots/market-intelligence-workflow.png)
 
 ### Daily Market Report
 
