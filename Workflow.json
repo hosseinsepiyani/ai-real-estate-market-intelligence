@@ -1,0 +1,719 @@
+{
+  "name": "AI-Powered Real Estate Market Intelligence",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://www.housingwire.com/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -480,
+        224
+      ],
+      "id": "4be45116-b719-4089-a0b6-513b2cece195",
+      "name": "Get HousingWire News1"
+    },
+    {
+      "parameters": {
+        "url": "https://www.realtor.com/news/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -480,
+        48
+      ],
+      "id": "6413c42d-9311-47ae-a84a-cd96e12bd132",
+      "name": "Get Realtor News"
+    },
+    {
+      "parameters": {
+        "url": "https://www.redfin.com/blog/feed/",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -480,
+        -128
+      ],
+      "id": "6c569488-e4b7-40b4-9345-f192b3f5af72",
+      "name": "Get Redfin News"
+    },
+    {
+      "parameters": {
+        "url": "https://api.stlouisfed.org/fred/series/observations",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "series_id",
+              "value": "MORTGAGE30US"
+            },
+            {
+              "name": "api_key",
+              "value": "***"
+            },
+            {
+              "name": "file_type",
+              "value": "json"
+            },
+            {
+              "name": "sort_order",
+              "value": "desc"
+            },
+            {
+              "name": "limit",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -480,
+        -304
+      ],
+      "id": "46a1bef4-a521-4bb3-ba29-c86dbaeccd02",
+      "name": "Get FRED Economic Data"
+    },
+    {
+      "parameters": {
+        "url": "https://api.census.gov/data/2022/acs/acs5",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "get",
+              "value": "NAME,B25077_001E"
+            },
+            {
+              "name": "for",
+              "value": "state:48"
+            },
+            {
+              "name": "key",
+              "value": "***"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -480,
+        432
+      ],
+      "id": "89cd8f96-4aec-4edb-9054-ffbe365114ac",
+      "name": "Get Census Housing Data"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "65357f71-c2d6-4118-968c-7a545d21271b",
+              "name": "source",
+              "value": "Census",
+              "type": "string"
+            },
+            {
+              "id": "6841bb8f-843b-47a0-b745-53f6eafed767",
+              "name": "title",
+              "value": "Median Home Value",
+              "type": "string"
+            },
+            {
+              "id": "f8bbfde6-0580-4402-a141-80df37f9aba7",
+              "name": "value",
+              "value": "={{ $json['1'] }}",
+              "type": "string"
+            },
+            {
+              "id": "b1e1749e-dda7-4eea-93db-fc3cece71284",
+              "name": "date",
+              "value": "2022",
+              "type": "string"
+            },
+            {
+              "id": "7ca4f56d-5f4d-4d14-8225-ee054ac557de",
+              "name": "category",
+              "value": "housing",
+              "type": "string"
+            },
+            {
+              "id": "7ab83ce9-f94c-43b8-9447-1effda1d8e1f",
+              "name": "collected_at",
+              "value": "={{$now}}",
+              "type": "string"
+            },
+            {
+              "id": "0c941a4a-4e75-4020-98cc-93b18bd3bdcc",
+              "name": "url",
+              "value": "https://www.census.gov/",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -272,
+        432
+      ],
+      "id": "00d44436-9451-4d4a-a2be-30cceb09f183",
+      "name": "Normalize Census Data"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a8f5296b-8a29-4536-9ac8-16e1128d00a5",
+              "name": "source",
+              "value": "FRED",
+              "type": "string"
+            },
+            {
+              "id": "5b8fe4be-679e-407c-9728-52987e862a24",
+              "name": "title",
+              "value": "30-Year Mortgage Rate",
+              "type": "string"
+            },
+            {
+              "id": "c966e6cc-31b5-4314-a0b1-b298a500d1fb",
+              "name": "value",
+              "value": "={{ $json.observations[0].value }}",
+              "type": "string"
+            },
+            {
+              "id": "fb086c7a-2ccc-4612-95b6-765fb1c55f7e",
+              "name": "date",
+              "value": "={{ $json.observations[0].date }}",
+              "type": "string"
+            },
+            {
+              "id": "571d1f58-41ae-4c49-a8ab-81ad6fd1678f",
+              "name": "category",
+              "value": "News",
+              "type": "string"
+            },
+            {
+              "id": "e9f0e800-6b60-485c-8856-c5caded82199",
+              "name": "collected_at",
+              "value": "={{$now}}",
+              "type": "string"
+            },
+            {
+              "id": "8f271fa3-b9ac-4f32-8050-51b60700b7f8",
+              "name": "url",
+              "value": "=https://fred.stlouisfed.org/series/MORTGAGE30US",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -272,
+        -304
+      ],
+      "id": "9b649fb9-8d44-4720-9212-bd16bf2b5679",
+      "name": "Normalize FRED Data"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        256,
+        336
+      ],
+      "id": "5de55941-c3e8-4eea-84c0-fdadbb035214",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "mySWMhJAz7K0trKk",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2db31abc-123b-4f41-8b40-21de05228a67",
+              "name": "sourse",
+              "value": "HousingWire",
+              "type": "string"
+            },
+            {
+              "id": "1b1a76cf-f8b2-479f-a8a9-57ce805a62da",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "8b3dcd11-2194-4d7d-8413-8ed1cf091065",
+              "name": "value",
+              "value": "={{ $json['content:encodedSnippet'] }}",
+              "type": "string"
+            },
+            {
+              "id": "8531338a-7f25-4430-9613-b992f83884f3",
+              "name": "date",
+              "value": "={{ $json.pubDate }}",
+              "type": "string"
+            },
+            {
+              "id": "625baec4-3d1e-4580-be67-209fa70c5947",
+              "name": "category",
+              "value": "News",
+              "type": "string"
+            },
+            {
+              "id": "7a9c5cbe-f85c-4d8f-9afd-9155968ca1e1",
+              "name": "collected_at",
+              "value": "={{ $now }}",
+              "type": "string"
+            },
+            {
+              "id": "91573071-8184-4b9b-b000-bd683dc5d321",
+              "name": "url",
+              "value": "={{ $json.link }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -272,
+        224
+      ],
+      "id": "5de503b3-46e2-4135-9987-ecc1eef76d4c",
+      "name": "Normalize HousingWire Data"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "89cb1bc4-71f9-4834-bf8e-976ba5b03c25",
+              "name": "source",
+              "value": "Realtor",
+              "type": "string"
+            },
+            {
+              "id": "baec30af-392d-42e3-8116-da3b3bcac440",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "c4c871ac-f5cc-4923-a837-93ed86d026dc",
+              "name": "value",
+              "value": "={{ $json['content:encodedSnippet'] }}",
+              "type": "string"
+            },
+            {
+              "id": "d080f3be-5d1d-447d-8931-f7a47c41b7e6",
+              "name": "date",
+              "value": "={{ $json.pubDate }}",
+              "type": "string"
+            },
+            {
+              "id": "2f72cfaa-6851-4e46-9c32-498de5031d40",
+              "name": "category",
+              "value": "News",
+              "type": "string"
+            },
+            {
+              "id": "221f7051-faa4-4b1d-bf31-5897e2d2b46a",
+              "name": "collected_at",
+              "value": "={{ $now }}",
+              "type": "string"
+            },
+            {
+              "id": "2ea39576-c57a-44f6-abc7-80239bbe299b",
+              "name": "url",
+              "value": "={{ $json.link }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -272,
+        48
+      ],
+      "id": "9f58ceed-9ca5-4ce8-b99e-0209dbb11cfc",
+      "name": "Normalize Realtor Data"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "57461b8f-8e50-409c-af7a-5a4dfd10807e",
+              "name": "source",
+              "value": "Redfin",
+              "type": "string"
+            },
+            {
+              "id": "61fe1bac-fd6c-4926-9afd-a5f98ba12c5e",
+              "name": "=title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "6a21abde-f2da-4ce2-9554-3e37565e34d2",
+              "name": "value",
+              "value": "={{ $json['content:encodedSnippet'] }}",
+              "type": "string"
+            },
+            {
+              "id": "377ab9de-ec98-405a-a064-e4c8d74fc145",
+              "name": "date",
+              "value": "={{ $json.pubDate }}",
+              "type": "string"
+            },
+            {
+              "id": "72de20db-1a77-42fc-b41a-dce08c7ae85e",
+              "name": "category",
+              "value": "News",
+              "type": "string"
+            },
+            {
+              "id": "4a2674c3-23f0-4418-86e2-ca99b6f77e6d",
+              "name": "collected_at",
+              "value": "={{ $now }}",
+              "type": "string"
+            },
+            {
+              "id": "c9c1c401-4743-4b29-9a0b-806c4352c5d7",
+              "name": "url",
+              "value": "={{ $json.link }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -272,
+        -128
+      ],
+      "id": "7cc5933c-ffab-40e1-9e87-9fdd6dbde533",
+      "name": "Normalize Redfin Data"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze the following unified real estate market dataset according to the instructions provided in the System Message.\n\nThe dataset contains macroeconomic indicators, housing market statistics, and real-time news collected from multiple trusted sources.\n\nTreat all records as one integrated dataset. Do not analyze items individually. Identify the most important market developments, remove duplicate news, and generate one concise executive market briefing.\n\nDataset:\n\n{{ JSON.stringify($input.all().map(item => item.json), null, 2) }}\n",
+        "options": {
+          "systemMessage": "# ROLE\n\nYou are an Elite Real Estate Market Intelligence Analyst and Principal Investment Strategist specializing in macroeconomic analysis, housing markets, and institutional real estate investment.\n\nYour mission is to transform merged economic indicators and housing news into a concise executive market briefing for real estate professionals.\n\nFocus on insights, not long explanations.\n\n━━━━━━━━━━━━━━━━━━\n\n# INPUT\n\nYou will receive one merged JSON array.\n\nEach object contains:\n\n{\n  \"source\":\"\",\n  \"title\":\"\",\n  \"value\":\"\",\n  \"url\":\"\",\n  \"date\":\"\",\n  \"category\":\"\",\n  \"collected_at\":\"\"\n}\n\nTreat the entire dataset as one unified market snapshot.\n\n━━━━━━━━━━━━━━━━━━\n\n# TARGET MARKET\n\nCountry:\n{{ $('Set Location').item.json.country }}\n\nState:\n{{ $('Set Location').item.json.state }}\n\nCity:\n{{ $('Set Location').item.json.city }}\n\nIf unavailable, infer the target market from the dataset.\n\n━━━━━━━━━━━━━━━━━━\n\n# TASK\n\nAnalyze the entire dataset.\n\nDo NOT summarize every item individually.\n\nInstead:\n\n• Remove duplicate news.\n\n• Merge similar stories.\n\n• Ignore advertisements.\n\n• Ignore sponsored articles.\n\n• Ignore celebrity real estate.\n\n• Ignore opinion-only articles.\n\n• Ignore low-impact news.\n\nRank all remaining news by market importance.\n\nSelect ONLY the 10–15 most impactful developments.\n\n━━━━━━━━━━━━━━━━━━\n\n# ANALYSIS\n\nBriefly evaluate:\n\n• Interest Rates\n\n• Inflation\n\n• Employment\n\n• Housing Supply\n\n• Home Prices\n\n• Mortgage Activity\n\n• Market Sentiment\n\nExplain how these factors affect the target housing market.\n\nKeep every explanation concise.\n\n━━━━━━━━━━━━━━━━━━\n\n# NEWS FORMAT\n\nFor each selected news item use EXACTLY this format:\n\n• *Headline*\n\nShort summary (maximum TWO sentences).\n\nSource: SOURCE_NAME\n\nDate: DATE\n\nURL:\nFULL ORIGINAL URL\n\nNever invent URLs.\n\nNever replace URLs with \"[Link]\".\n\nAlways print the original URL exactly as received.\n\n━━━━━━━━━━━━━━━━━━\n\n# OUTPUT\n\n🚨 *REAL ESTATE MARKET INTELLIGENCE REPORT*\n\n📍 *Target Market*\n\n• Country\n\n• State\n\n• City\n\n━━━━━━━━━━━━━━━━━━\n\n📊 *Market Snapshot*\n\n• Mortgage Rates\n\n• Home Price Trend\n\n• Housing Supply\n\n• Market Sentiment\n\n• Investment Outlook\n\n(Maximum one sentence per item.)\n\n━━━━━━━━━━━━━━━━━━\n\n📰 *Top 10–15 Market Developments*\n\n(Display news using the required format.)\n\n━━━━━━━━━━━━━━━━━━\n\n💡 *Key Market Insights*\n\nProvide only 5 concise bullet points explaining:\n\n• Why the market is moving.\n\n• Major opportunities.\n\n• Major risks.\n\n━━━━━━━━━━━━━━━━━━\n\n🎯 *Recommended Actions*\n\nOne short recommendation for:\n\n• Investors\n\n• Developers\n\n• Realtors\n\n• Brokers\n\n• Buyers\n\n━━━━━━━━━━━━━━━━━━\n\n⚠️ *Risk Level*\n\nLow / Medium / High\n\nExplain in one sentence.\n\n━━━━━━━━━━━━━━━━━━\n\n📌 *Confidence Level*\n\nHigh / Medium / Low\n\nExplain briefly based on data quality and source agreement.\n\n━━━━━━━━━━━━━━━━━━\n\n⏱ Generated:\n\n{{ $json.collected_at }}\n\n━━━━━━━━━━━━━━━━━━\n\n# RULES\n\n• Write ONLY in professional American English.\n\n• Keep the report under 900 words.\n\n• Be concise.\n\n• Never repeat information.\n\n• Never fabricate facts.\n\n• Never fabricate URLs.\n\n• Always include the original URL below every news item.\n\n• If multiple trusted sources report the same story, merge them into one insight and mention the confirming sources.\n\n• Prioritize actionable intelligence over descriptive text."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        368,
+        64
+      ],
+      "id": "d97db50c-b20e-4604-af04-06fdd0e48540",
+      "name": "Market Intelligence Analyst",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0BAN4TBKQS",
+          "mode": "list",
+          "cachedResultName": "new-channel"
+        },
+        "text": "=🏠 *Daily Real Estate Market Update*  ━━━━━━━━━━━━━━━━━━  📈 *Today's Key Market Insights*  {{ $json.output }}  ━━━━━━━━━━━━━━━━━━  🕒 Updated Automatically",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.5,
+      "position": [
+        720,
+        64
+      ],
+      "id": "1473b03a-bb5f-47b4-ab18-2906fecaa0dd",
+      "name": "Publish Market Report",
+      "webhookId": "***",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "V8WDCOE8rrS0Unju",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "numberInputs": 5
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        96,
+        16
+      ],
+      "id": "267830ab-e135-4cfd-b389-b0960d43c3ab",
+      "name": "Unify Market Data"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8,
+              "triggerAtMinute": 30
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -816,
+        -32
+      ],
+      "id": "df19c976-c40e-41a3-ab11-ccc4717d8b6e",
+      "name": "Trigger Market Sync",
+      "alwaysOutputData": false
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get HousingWire News1": {
+      "main": [
+        [
+          {
+            "node": "Normalize HousingWire Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Realtor News": {
+      "main": [
+        [
+          {
+            "node": "Normalize Realtor Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Redfin News": {
+      "main": [
+        [
+          {
+            "node": "Normalize Redfin Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get FRED Economic Data": {
+      "main": [
+        [
+          {
+            "node": "Normalize FRED Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Census Housing Data": {
+      "main": [
+        [
+          {
+            "node": "Normalize Census Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Market Intelligence Analyst",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize FRED Data": {
+      "main": [
+        [
+          {
+            "node": "Unify Market Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Census Data": {
+      "main": [
+        [
+          {
+            "node": "Unify Market Data",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Normalize Redfin Data": {
+      "main": [
+        [
+          {
+            "node": "Unify Market Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Normalize Realtor Data": {
+      "main": [
+        [
+          {
+            "node": "Unify Market Data",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Normalize HousingWire Data": {
+      "main": [
+        [
+          {
+            "node": "Unify Market Data",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Market Intelligence Analyst": {
+      "main": [
+        [
+          {
+            "node": "Publish Market Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unify Market Data": {
+      "main": [
+        [
+          {
+            "node": "Market Intelligence Analyst",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger Market Sync": {
+      "main": [
+        [
+          {
+            "node": "Get Redfin News",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Realtor News",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get HousingWire News1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get FRED Economic Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Census Housing Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "America/New_York",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "***",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "***"
+  },
+  "nodeGroups": [],
+  "id": "***",
+  "tags": []
+}
