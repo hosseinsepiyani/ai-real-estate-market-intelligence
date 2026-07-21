@@ -97,19 +97,19 @@ The goal is to ensure the automation remains reliable, transparent, and easy to 
 
 ### Main Workflow
 
-*(Insert workflow screenshot here)*
+![Workflow Overview](screenshots/workflow.png)
 
 ### Daily Market Report
 
-*(Insert AI report screenshot here)*
+![Workflow Overview](screenshots/workflow.png)
 
 ### Error Handling Workflow
 
-*(Insert error handling workflow screenshot here)*
+![Workflow Overview](screenshots/workflow.png)
 
 ### Telegram Error Notification
 
-*(Insert Telegram alert screenshot here)*
+![Workflow Overview](screenshots/workflow.png)
 
 ---
 
