@@ -95,24 +95,26 @@ The goal is to ensure the automation remains reliable, transparent, and easy to 
 
 # 📸 Workflow Preview
 
-### Main Workflow
+![Workflow](docs/images/market-intelligence-workflow.png)
 
-![Workflow Overview](screenshots/market-intelligence-workflow.png)
+---
 
-### Daily Market Report
+## AI Daily Market Report
 
-![Workflow Overview](screenshots/daily-market-report-overview1.png)
-![Workflow Overview](screenshots/daily-market-report-overview2.png)
-![Workflow Overview](screenshots/daily-market-report-overview3.png)
-![Workflow Overview](screenshots/daily-market-report-overview4.png)
+![Daily Market Report 1](docs/images/daily-market-report-overview1.png)
 
-### Error Handling Workflow
+![Daily Market Report 2](docs/images/daily-market-report-overview2.png)
 
-![Workflow Overview](screenshots/workflow.png)
+![Daily Market Report 3](docs/images/daily-market-report-overview3.png)
 
-### Telegram Error Notification
 
-![Workflow Overview](screenshots/workflow.png)
+![Daily Market Report 4](docs/images/daily-market-report-overview4.png)
+
+---
+
+## Error Handling Workflow
+
+![Error Handling Workflow](docs/images/workflow-error-handling.png)
 
 ---
 
