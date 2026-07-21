@@ -118,9 +118,16 @@ The goal is to ensure the automation remains reliable, transparent, and easy to 
 
 ---
 
+## Telegram Error Notification
+
+![Telegram Error Notification](docs/images/error-notification-telegram.png)
+
+---
+
 # 🔄 Workflow Architecture
 
 ```text
+
                          Schedule Trigger
                                │
                                ▼
