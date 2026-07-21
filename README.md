@@ -101,7 +101,10 @@ The goal is to ensure the automation remains reliable, transparent, and easy to 
 
 ### Daily Market Report
 
-![Workflow Overview](screenshots/workflow.png)
+![Workflow Overview](screenshots/daily-market-report-overview1.png)
+![Workflow Overview](screenshots/daily-market-report-overview2.png)
+![Workflow Overview](screenshots/daily-market-report-overview3.png)
+![Workflow Overview](screenshots/daily-market-report-overview4.png)
 
 ### Error Handling Workflow
 
