@@ -99,11 +99,8 @@ Telegram Error Alerts
 Without Automation
 
 ❌ Spend time manually researching the market every morning
-
 ❌ Information scattered across multiple websites
-
 ❌ Important market changes can easily be missed
-
 ❌ More time spent gathering data than serving clients
 
 With This Workflow
