@@ -1,97 +1,30 @@
-# 🏡 AI Real Estate Market Intelligence
+🏡 AI Real Estate Market Intelligence
 
-> An AI-powered market intelligence workflow built with n8n that collects real estate data from multiple trusted sources, analyzes market trends using AI, and automatically delivers actionable market reports.
+Stop Checking Multiple Websites Every Morning. Get One AI-Powered Market Report.
 
----
+Real estate professionals shouldn't waste time jumping between multiple websites every morning just to understand what's happening in the market.
 
-# 💡 Why This Project?
+This workflow automatically collects market data, analyzes it with AI, and delivers one clear report directly to Slack—before your workday even starts.
 
-The real estate market changes every day, making it difficult for agents, investors, and professionals to keep up with multiple news sources and economic indicators.
+🎯 The Problem
 
-This workflow automates the entire process by gathering data from several trusted sources, combining everything into a single pipeline, generating AI-powered market insights, and delivering a structured report automatically.
+Keeping up with the housing market requires checking multiple sources every day.
 
-Instead of manually checking multiple websites every morning, users receive one concise, intelligent market briefing.
+A typical agent or investor may need to review:
 
----
+Market prices
+Inventory changes
+Mortgage rates
+Economic indicators
+Industry news
 
-# ✨ Features
+This repetitive process can easily consume 30+ minutes every day, while important market changes can still be missed.
 
-📊 Collects market data from multiple trusted sources
+✅ The Solution
 
-🏠 Realtor.com Market Data
+This n8n automation monitors trusted real estate and economic data sources, combines everything into one standardized dataset, and uses OpenAI to generate a concise market summary.
 
-📈 Redfin Housing Market Trends
-
-🏛 FRED Economic Indicators
-
-🏢 U.S. Census Housing Data
-
-📰 HousingWire Industry News
-
-🔄 Merges and normalizes data from different sources
-
-🤖 Generates AI-powered market analysis using OpenAI
-
-📢 Automatically publishes structured reports to Slack
-
-⚡ Fully automated with n8n
-
-🛠 Modular and easy to extend
-
----
-
-# 📊 Data Sources
-
-- Realtor.com
-- Redfin
-- Federal Reserve Economic Data (FRED)
-- U.S. Census Bureau
-- HousingWire
-
-These sources provide a combination of housing market trends, economic indicators, demographic data, and industry news to generate a comprehensive daily market report.
-
----
-
-# 📂 Use Cases
-
-This workflow can be used for:
-
-🏠 Real Estate Agencies
-
-📈 Market Research
-
-💰 Property Investors
-
-👨‍💼 Brokers & Agents
-
-🏢 Real Estate Companies
-
-📊 Daily Market Monitoring
-
----
-
-# 🚨 Error Handling & Reliability
-
-Reliability is an important part of any production workflow.
-
-This project includes an  error-handling workflow that automatically captures unexpected failures and sends instant notifications through Telegram, allowing issues to be identified and reviewed as quickly as possible.
-
-The goal is to ensure the automation remains reliable, transparent, and easy to monitor.
-
----
-
-# 🛠 Built With
-
-- n8n
-- OpenAI
-- Slack
-- Realtor API
-- Redfin
-- FRED API
-- U.S. Census API
-- HousingWire
-
----
+Instead of opening five different websites, you receive one actionable report in Slack every morning.
 
 # 📸 Workflow Preview
 
@@ -122,44 +55,94 @@ The goal is to ensure the automation remains reliable, transparent, and easy to 
 ![Telegram Error Notification](Screenshots/error-notification-telegram.png)
 
 ---
-# 🔄 Workflow Architecture
 
-```text
+⚙️ Workflow Overview
+Schedule Trigger
+        │
+        ▼
+Collect Data
+(Realtor • Redfin • FRED • Census • HousingWire)
+        │
+        ▼
+Normalize Data
+(Clean & Merge)
+        │
+        ▼
+OpenAI Analysis
+(Market Summary)
+        │
+        ▼
+Slack Report
+        │
+        ▼
+Telegram Error Alerts
 
-                         Schedule Trigger
-                               │
-                               ▼
-                    Prepare Request Parameters
-                               │
-      ┌───────────────┬───────────────┬───────────────┬───────────────┬───────────────┐
-      ▼               ▼               ▼               ▼               ▼
-  Realtor.com      Redfin         FRED API      U.S. Census     HousingWire
-      │               │               │               │               │
-      └───────────────┴───────────────┴───────────────┴───────────────┘
-                               │
-                               ▼
-                     Normalize Source Data
-                               │
-                               ▼
-                        Merge All Sources
-                               │
-                               ▼
-                     AI Market Intelligence
-                               │
-                               ▼
-                    Generate Daily Report
-                               │
-                               ▼
-                     Publish Report to Slack
-```
 
-# 👨‍💻 Author
+🚀 Features
 
-**Hossein Sepiyani**
+✅ Automated daily market monitoring
+
+✅ AI-generated market analysis
+
+✅ Unified data from multiple trusted sources
+
+✅ Slack delivery
+
+✅ Telegram error notifications
+
+✅ Modular workflow (easy to add new data sources)
+
+✅ Centralized data normalization
+
+
+💼 Business Value
+
+Without Automation	With This Workflow
+Manual research every morning	Automated daily reports
+Information scattered across multiple websites	One structured report
+Important changes can be missed	Daily AI-powered insights
+Time spent gathering data	More time closing deals
+
+🛠 Tech Stack
+
+n8n
+OpenAI GPT-4
+Slack API
+Telegram API
+Public APIs & trusted real estate data sources
+JSON data transformation
+
+
+🧠 Why This Project?
+
+Real estate professionals need accurate market information—not more tabs open in their browser.
+
+This project demonstrates how AI and workflow automation can reduce repetitive research, improve decision-making, and deliver valuable market insights automatically.
+
+It is designed using production-oriented best practices including:
+
+Error handling
+Modular workflow design
+Easy extensibility
+Clear documentation
+⚡ Future Improvements
+Historical trend database
+Interactive dashboard
+Email delivery
+Notion integration
+Multi-city monitoring
+Weekly and monthly reports
+
+👨‍💻 Author
+
+Hossein Sepiyani
+
+Automation Developer specializing in AI-powered workflows and business process automation.
+
+GitHub:
+https://github.com/hosseinsepiyani
 
 LinkedIn:
 https://linkedin.com/in/hosseinsepiyani
-
----
 
 ⭐ If you found this project useful, consider giving it a Star.
